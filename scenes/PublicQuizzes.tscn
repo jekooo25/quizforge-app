@@ -1,0 +1,296 @@
+[gd_scene format=3 uid="uid://2iq2cbe7y0vo"]
+
+[ext_resource type="Script" uid="uid://djfdhd7y48rl5" path="res://scripts/screens/public_quizzes.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://e0yqcl27852i" path="res://assets/themes/quizforge.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://dxdg1x3vhid41" path="res://assets/backgrounds/LoginBackground.jpg" id="3_bg"]
+[ext_resource type="Texture2D" uid="uid://dhpslryys38ah" path="res://assets/sprites/quizforge_logo.png" id="4_logo"]
+[ext_resource type="Texture2D" uid="uid://c6cs31br55qni" path="res://assets/sprites/mascot_cat.png" id="5_cat"]
+
+[sub_resource type="StyleBoxFlat" id="Glass"]
+content_margin_left = 42.0
+content_margin_top = 28.0
+content_margin_right = 42.0
+content_margin_bottom = 28.0
+bg_color = Color(0.96, 0.96, 0.94, 0.78)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.55)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[sub_resource type="StyleBoxFlat" id="Search"]
+content_margin_left = 28.0
+content_margin_right = 28.0
+bg_color = Color(1, 0.99, 0.98, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.12, 0.08, 0.07, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[sub_resource type="StyleBoxFlat" id="EnglishCard"]
+bg_color = Color(0.9, 0.95, 0.98, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.48, 0.56, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="ScienceCard"]
+bg_color = Color(0.72, 0.9, 0.76, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16, 0.48, 0.28, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="MathCard"]
+bg_color = Color(0.48, 0.78, 0.78, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.08, 0.31, 0.34, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[node name="PublicQuizzes" type="Control" unique_id=1192511393]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=823981316]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="ColorRect" parent="." unique_id=567277363]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.1, 0.13, 0.28)
+
+[node name="TopBar" type="HBoxContainer" parent="." unique_id=369349365]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 28.0
+offset_top = 22.0
+offset_right = -28.0
+offset_bottom = 86.0
+grow_horizontal = 2
+theme_override_constants/separation = 18
+
+[node name="Profile" type="Button" parent="TopBar" unique_id=1372191739]
+custom_minimum_size = Vector2(66, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "●"
+
+[node name="Spacer" type="Control" parent="TopBar" unique_id=340536103]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Settings" type="Button" parent="TopBar" unique_id=702552263]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(66, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "⚙"
+
+[node name="Brand" type="VBoxContainer" parent="." unique_id=397543829]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 18.0
+offset_right = 250.0
+offset_bottom = 170.0
+grow_horizontal = 2
+theme_override_constants/separation = 4
+
+[node name="Wordmark" type="TextureRect" parent="Brand" unique_id=1295396883]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 98)
+layout_mode = 2
+texture = ExtResource("4_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tagline" type="Label" parent="Brand" unique_id=691519168]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "Learn. Battle. Improve."
+horizontal_alignment = 1
+
+[node name="Mascot" type="TextureRect" parent="." unique_id=446790859]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -284.0
+offset_top = 18.0
+offset_right = -62.0
+offset_bottom = 178.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("5_cat")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=2063273647]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.12
+anchor_top = 0.25
+anchor_right = 0.88
+anchor_bottom = 0.93
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Glass")
+
+[node name="Column" type="VBoxContainer" parent="Panel" unique_id=1248175804]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="Panel/Column" unique_id=2009971329]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Back" type="Button" parent="Panel/Column/Header" unique_id=1044491895]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "←"
+
+[node name="Title" type="Label" parent="Panel/Column/Header" unique_id=1351211598]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.24, 0.13, 0.07, 1)
+theme_override_font_sizes/font_size = 34
+text = "Public quizzes"
+vertical_alignment = 1
+
+[node name="Refresh" type="Button" parent="Panel/Column/Header" unique_id=1591944322]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "↻"
+
+[node name="Notice" type="Label" parent="Panel/Column" unique_id=706343615]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.13, 0.07, 1)
+theme_override_font_sizes/font_size = 22
+text = "Search for a quiz to play, or choose a category."
+
+[node name="SearchBox" type="LineEdit" parent="Panel/Column" unique_id=1582652441]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.09, 0.06, 1)
+theme_override_colors/font_placeholder_color = Color(0.35, 0.3, 0.27, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Search")
+placeholder_text = "Search..."
+
+[node name="CategoryGrid" type="GridContainer" parent="Panel/Column" unique_id=1337546791]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 18
+columns = 3
+
+[node name="English" type="Button" parent="Panel/Column/CategoryGrid" unique_id=577258953]
+custom_minimum_size = Vector2(0, 132)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.12, 0.08, 0.06, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("EnglishCard")
+text = "English"
+
+[node name="Science" type="Button" parent="Panel/Column/CategoryGrid" unique_id=866840615]
+custom_minimum_size = Vector2(0, 132)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.12, 0.08, 0.06, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("ScienceCard")
+text = "Science"
+
+[node name="Math" type="Button" parent="Panel/Column/CategoryGrid" unique_id=1813551972]
+custom_minimum_size = Vector2(0, 132)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.12, 0.08, 0.06, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("MathCard")
+text = "Math"
+
+[node name="Nickname" type="LineEdit" parent="Panel/Column" unique_id=1735880535]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+placeholder_text = "Leaderboard nickname"
+
+[node name="Status" type="Label" parent="Panel/Column" unique_id=1226404083]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.13, 0.07, 1)
+theme_override_font_sizes/font_size = 20
+text = "Loading public quizzes..."
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Column" unique_id=968769252]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Items" type="VBoxContainer" parent="Panel/Column/Scroll" unique_id=2122919527]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16

@@ -1,0 +1,55 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Quizforge"
+config/description="Turn your reviewer into a battle."
+config/version="0.1.4"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+
+SharingService="*res://scripts/sharing_service.gd"
+SaveManager="*res://scripts/save/save_manager.gd"
+Nav="*res://scripts/ui/nav.gd"
+AuthService="*res://scripts/auth/auth_service.gd"
+TaskManager="*res://scripts/TaskManager.gd"
+ShopManager="*res://scripts/ShopManager.gd"
+
+[debug]
+
+gdscript/warnings/inference_on_variant=1
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=562
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[editor_plugins]
+
+enabled=PackedStringArray()
+
+[gui]
+
+theme/default_font_antialiasing=0
+theme/default_font_hinting=0
+theme/default_font_subpixel_positioning=0
+theme/custom="res://assets/themes/quizforge.tres"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

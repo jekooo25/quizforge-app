@@ -1,0 +1,214 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/screens/login_screen.gd" id="1_login"]
+[ext_resource type="Texture2D" path="res://ui_v2/login/quizforge-logo.png" id="2_logo"]
+
+[sub_resource type="Theme" id="Theme_mkjfc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xwoux"]
+bg_color = Color(0.9137255, 0.9137255, 0.9137255, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.23137255, 0.13725491, 0.34509805, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_clqoj"]
+bg_color = Color(0.23137255, 0.13725491, 0.34509805, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 12
+shadow_color = Color(0, 0, 0, 0.9764706)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2p5qb"]
+bg_color = Color(0.99215686, 0.7058824, 0.105882354, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5x7xi"]
+bg_color = Color(0.99, 0.99, 0.99, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c14ph"]
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c7ia7"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o1opd"]
+bg_color = Color(0.99215686, 0.7058824, 0.105882354, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ncxyx"]
+bg_color = Color(0.23137255, 0.13725491, 0.34509805, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 12
+
+[node name="Login" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_mkjfc")
+script = ExtResource("1_login")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=982284766]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.23137255, 0.13725491, 0.34509805, 1)
+
+[node name="Panel" type="Panel" parent="." unique_id=1250526004]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -231.0
+offset_top = -274.0
+offset_right = 224.75
+offset_bottom = 276.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xwoux")
+
+[node name="Login" type="Button" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 135.0
+offset_top = 368.0
+offset_right = 326.0
+offset_bottom = 407.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_clqoj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2p5qb")
+text = "Login"
+
+[node name="Google" type="Button" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 89.0
+offset_top = 459.0
+offset_right = 370.0
+offset_bottom = 497.0
+theme_override_colors/font_color = Color(0.99215686, 0.7058824, 0.105882354, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_5x7xi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c14ph")
+text = "Continue with Google"
+
+[node name="Username" type="LineEdit" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 87.0
+offset_top = 212.0
+offset_right = 376.0
+offset_bottom = 247.0
+theme_override_colors/font_color = Color(0.41, 0.41, 0.41, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_c7ia7")
+placeholder_text = "Username"
+
+[node name="Password" type="LineEdit" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 86.0
+offset_top = 258.0
+offset_right = 375.0
+offset_bottom = 293.0
+theme_override_colors/font_color = Color(0.4117647, 0.4117647, 0.4117647, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_c7ia7")
+placeholder_text = "Password"
+secret = true
+
+[node name="Divider" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 217.0
+offset_top = 423.0
+offset_right = 240.0
+offset_bottom = 446.0
+theme_override_colors/font_color = Color(0.4117647, 0.4117647, 0.4117647, 1)
+text = "OR"
+
+[node name="ShowPassword" type="Button" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 382.0
+offset_top = 260.0
+offset_right = 433.0
+offset_bottom = 291.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_o1opd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ncxyx")
+text = "Show"
+
+[node name="Forgot" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 496.0
+offset_top = 352.0
+offset_right = 628.0
+offset_bottom = 372.0
+theme_override_colors/font_color = Color(0.23137255, 0.13725491, 0.34509805, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_c14ph")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c14ph")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c14ph")
+alignment = 0
+flat = true
+focus_mode = 0
+text = "Forgot password?"
+
+[node name="Error" type="Label" parent="Panel"]
+unique_name_in_owner = true
+position = Vector2(86, 302)
+size = Vector2(290, 34)
+theme_override_colors/font_color = Color(0.65, 0.12, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+
+[node name="SignUp" type="Button" parent="Panel"]
+unique_name_in_owner = true
+visible = false
+
+[node name="Guest" type="Button" parent="Panel"]
+unique_name_in_owner = true
+visible = false
+
+[node name="QuizforgeLogo" type="Sprite2D" parent="."]
+position = Vector2(638, 169.00002)
+scale = Vector2(0.1935185, 0.19351852)
+texture = ExtResource("2_logo")

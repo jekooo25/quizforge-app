@@ -1,0 +1,6 @@
+[gd_resource type="FontVariation" format=3 uid="uid://5pevjptvipgo"]
+
+[ext_resource type="FontFile" uid="uid://blbjiler4uwmq" path="res://assets/fonts/debug/Nunito-Variable.ttf" id="1_display"]
+
+[resource]
+base_font = ExtResource("1_display")

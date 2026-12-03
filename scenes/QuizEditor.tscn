@@ -1,0 +1,465 @@
+[gd_scene format=3 uid="uid://ve040r5or8jv"]
+
+[ext_resource type="Script" uid="uid://de7co7ssbaspx" path="res://scripts/screens/quiz_editor.gd" id="1"]
+[ext_resource type="Theme" uid="uid://e0yqcl27852i" path="res://assets/themes/quizforge.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://dxdg1x3vhid41" path="res://assets/backgrounds/LoginBackground.jpg" id="3_courtyard"]
+
+[sub_resource type="StyleBoxFlat" id="EditorSurface"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.969, 0.937, 0.867, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.65, 0.42, 0.2, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="QuizEditor" type="Control" unique_id=1095219876]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="CourtyardBackground" type="TextureRect" parent="." unique_id=781866071]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_courtyard")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Background" type="ColorRect" parent="." unique_id=781866072]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.04, 0.08, 0.12, 0.58)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=322717215]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 12.0
+offset_right = -24.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Column" type="VBoxContainer" parent="Margin" unique_id=254693431]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Margin/Column" unique_id=1949795790]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Back" type="Button" parent="Margin/Column/Header" unique_id=421557448]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(58, 56)
+layout_mode = 2
+theme_type_variation = &"QuizEditorBackButton"
+theme_override_font_sizes/font_size = 26
+text = "←"
+
+[node name="Title" type="Label" parent="Margin/Column/Header" unique_id=608257967]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MyQuizzesTitle"
+theme_override_colors/font_color = Color(0.24, 0.13, 0.07, 1)
+theme_override_font_sizes/font_size = 32
+text = "Edit quiz"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Draft" type="Label" parent="Margin/Column/Header" unique_id=697240519]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(82, 40)
+layout_mode = 2
+theme_type_variation = &"DarkLabel"
+text = "Draft"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Save" type="Button" parent="Margin/Column/Header" unique_id=697240520]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(108, 56)
+layout_mode = 2
+theme_type_variation = &"MyQuizPlayButton"
+theme_override_font_sizes/font_size = 24
+text = "Save"
+
+[node name="Saved" type="Label" parent="Margin/Column/Header" unique_id=697240521]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(86, 0)
+layout_mode = 2
+theme_type_variation = &"DarkLabel"
+text = "Saved"
+vertical_alignment = 1
+
+[node name="Submit" type="Button" parent="Margin/Column/Header" unique_id=1065441887]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 56)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 24
+text = "Publish"
+
+[node name="Status" type="Label" parent="Margin/Column" unique_id=443150705]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"QuizEditorLabel"
+theme_override_font_sizes/font_size = 24
+text = "Saving creates a new draft. Your published version and results aren't changed."
+autowrap_mode = 3
+
+[node name="EditorBody" type="HBoxContainer" parent="Margin/Column" unique_id=1449952639]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="QuestionPanel" type="PanelContainer" parent="Margin/Column/EditorBody" unique_id=1449952641]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("EditorSurface")
+
+[node name="QuestionColumn" type="VBoxContainer" parent="Margin/Column/EditorBody/QuestionPanel" unique_id=1449952642]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="QuestionHeader" type="HBoxContainer" parent="Margin/Column/EditorBody/QuestionPanel/QuestionColumn" unique_id=1449952643]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="QuestionHeading" type="Label" parent="Margin/Column/EditorBody/QuestionPanel/QuestionColumn/QuestionHeader" unique_id=1449952644]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MyQuizzesTitle"
+theme_override_font_sizes/font_size = 26
+text = "Questions"
+
+[node name="Add" type="Button" parent="Margin/Column/EditorBody/QuestionPanel/QuestionColumn/QuestionHeader" unique_id=1619778284]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 48)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 22
+text = "+ Add question"
+
+[node name="QuestionScroll" type="ScrollContainer" parent="Margin/Column/EditorBody/QuestionPanel/QuestionColumn" unique_id=1094150413]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="QuestionList" type="VBoxContainer" parent="Margin/Column/EditorBody/QuestionPanel/QuestionColumn/QuestionScroll" unique_id=1094150412]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="EditorPanel" type="PanelContainer" parent="Margin/Column/EditorBody" unique_id=1449952645]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("EditorSurface")
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Column/EditorBody/EditorPanel" unique_id=1351581511]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Fields" type="VBoxContainer" parent="Margin/Column/EditorBody/EditorPanel/Scroll" unique_id=1449952640]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="QuizTitleLabel" type="Label" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=1282114658]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"QuizEditorLabel"
+theme_override_font_sizes/font_size = 24
+text = "Quiz title"
+autowrap_mode = 3
+
+[node name="QuizTitle" type="LineEdit" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=1094150411]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_type_variation = &"QuizEditorField"
+theme_override_font_sizes/font_size = 28
+
+[node name="EditorQuestionHeader" type="HBoxContainer" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=627660739]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Counter" type="Label" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields/EditorQuestionHeader" unique_id=1944294934]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"QuizEditorLabel"
+theme_override_font_sizes/font_size = 24
+text = "Question 1 of 1"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Remove" type="Button" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields/EditorQuestionHeader" unique_id=535345054]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(108, 48)
+layout_mode = 2
+theme_type_variation = &"MyQuizMainMenuButton"
+theme_override_font_sizes/font_size = 22
+text = "Remove question"
+
+[node name="QuestionLabel" type="Label" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=156785024]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"QuizEditorLabel"
+theme_override_font_sizes/font_size = 24
+text = "Question"
+autowrap_mode = 3
+
+[node name="Question" type="TextEdit" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=2117784473]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+theme_type_variation = &"QuizEditorTextEdit"
+theme_override_font_sizes/font_size = 26
+wrap_mode = 1
+
+[node name="ChoiceHelp" type="Label" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=281982860]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"QuizEditorLabel"
+theme_override_font_sizes/font_size = 24
+text = "Enter four choices and select the correct answer."
+autowrap_mode = 3
+
+[node name="Validation" type="Label" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=281982861]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"QuizEditorErrorLabel"
+autowrap_mode = 3
+
+[node name="RowA" type="HBoxContainer" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=346269234]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LetterA" type="Label" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields/RowA" unique_id=346269235]
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+theme_type_variation = &"DarkLabel"
+theme_override_font_sizes/font_size = 24
+text = "A"
+vertical_alignment = 1
+
+[node name="ChoiceA" type="LineEdit" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields/RowA" unique_id=769065392]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"QuizEditorAnswerA"
+placeholder_text = "Choice A"
+
+[node name="CorrectA" type="Button" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields/RowA" unique_id=2123854760]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 56)
+layout_mode = 2
+tooltip_text = "Correct answer"
+theme_type_variation = &"QuizEditorCorrectToggle"
+toggle_mode = true
+text = "✓"
+
+[node name="RowB" type="HBoxContainer" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=1662264143]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LetterB" type="Label" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields/RowB" unique_id=1662264144]
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+theme_type_variation = &"DarkLabel"
+theme_override_font_sizes/font_size = 24
+text = "B"
+vertical_alignment = 1
+
+[node name="ChoiceB" type="LineEdit" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields/RowB" unique_id=897769221]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"QuizEditorAnswerB"
+placeholder_text = "Choice B"
+
+[node name="CorrectB" type="Button" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields/RowB" unique_id=1121310476]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 56)
+layout_mode = 2
+tooltip_text = "Correct answer"
+theme_type_variation = &"QuizEditorCorrectToggle"
+toggle_mode = true
+text = "✓"
+
+[node name="RowC" type="HBoxContainer" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=746827158]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LetterC" type="Label" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields/RowC" unique_id=746827159]
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+theme_type_variation = &"DarkLabel"
+theme_override_font_sizes/font_size = 24
+text = "C"
+vertical_alignment = 1
+
+[node name="ChoiceC" type="LineEdit" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields/RowC" unique_id=1037629478]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"QuizEditorAnswerC"
+placeholder_text = "Choice C"
+
+[node name="CorrectC" type="Button" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields/RowC" unique_id=823398824]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 56)
+layout_mode = 2
+tooltip_text = "Correct answer"
+theme_type_variation = &"QuizEditorCorrectToggle"
+toggle_mode = true
+text = "✓"
+
+[node name="RowD" type="HBoxContainer" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=1161630390]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LetterD" type="Label" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields/RowD" unique_id=1161630391]
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+theme_type_variation = &"DarkLabel"
+theme_override_font_sizes/font_size = 24
+text = "D"
+vertical_alignment = 1
+
+[node name="ChoiceD" type="LineEdit" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields/RowD" unique_id=618041674]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"QuizEditorAnswerD"
+placeholder_text = "Choice D"
+
+[node name="CorrectD" type="Button" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields/RowD" unique_id=1531900740]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 56)
+layout_mode = 2
+tooltip_text = "Correct answer"
+theme_type_variation = &"QuizEditorCorrectToggle"
+toggle_mode = true
+text = "✓"
+
+[node name="ExplanationLabel" type="Label" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=350083236]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"QuizEditorLabel"
+theme_override_font_sizes/font_size = 24
+text = "Explanation"
+autowrap_mode = 3
+
+[node name="Explanation" type="TextEdit" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=1541257818]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+theme_type_variation = &"QuizEditorTextEdit"
+theme_override_font_sizes/font_size = 26
+wrap_mode = 1
+
+[node name="QuoteLabel" type="Label" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=2102822440]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"QuizEditorLabel"
+theme_override_font_sizes/font_size = 24
+text = "Source excerpt"
+autowrap_mode = 3
+
+[node name="SourceRow" type="HBoxContainer" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=2102822441]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SourceChip" type="Label" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields/SourceRow" unique_id=2102822442]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DarkLabel"
+text = "Source: page 0"
+
+[node name="ViewSource" type="Button" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields/SourceRow" unique_id=2102822443]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 52)
+layout_mode = 2
+theme_type_variation = &"MyQuizMainMenuButton"
+text = "View excerpt"
+
+[node name="Quote" type="TextEdit" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=359371583]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_type_variation = &"QuizEditorTextEdit"
+theme_override_font_sizes/font_size = 24
+wrap_mode = 1
+
+[node name="PageLabel" type="Label" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=290455368]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"QuizEditorLabel"
+theme_override_font_sizes/font_size = 24
+text = "Source page (0 = not recorded)"
+autowrap_mode = 3
+
+[node name="Page" type="SpinBox" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=927945219]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_type_variation = &"QuizEditorField"
+max_value = 10000.0
+
+[node name="Preview" type="Button" parent="Margin/Column/EditorBody/EditorPanel/Scroll/Fields" unique_id=1031255661]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_type_variation = &"MyQuizPlayButton"
+theme_override_font_sizes/font_size = 28
+text = "Validate / Preview modes"
+
+[node name="Discard" type="ConfirmationDialog" parent="." unique_id=1998286707]
+unique_name_in_owner = true
+title = "Discard unsaved edits?"
+ok_button_text = "Discard edits"
+dialog_text = "Unsaved changes will be discarded. Saved drafts remain available."
+
+[node name="RemoveConfirm" type="ConfirmationDialog" parent="." unique_id=1998286708]
+unique_name_in_owner = true
+title = "Remove question?"
+ok_button_text = "Remove"
+dialog_text = "Remove this question? This change will be included in the next saved draft."

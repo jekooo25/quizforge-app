@@ -1,0 +1,651 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/screens/home_screen.gd" id="1_home"]
+[ext_resource type="Theme" path="res://assets/themes/quizforge.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://ui_v2/account-icon.png" id="5_account"]
+[ext_resource type="Texture2D" path="res://ui_v2/taskicon.png" id="6_tasks"]
+[ext_resource type="Texture2D" path="res://ui_v2/upload-reviewer.png" id="7_upload"]
+[ext_resource type="Texture2D" path="res://ui_v2/5669626.png" id="8_library"]
+[ext_resource type="Texture2D" path="res://ui_v2/Gear-icon.png" id="9_gear"]
+[ext_resource type="Texture2D" path="res://ui_v2/shop.png" id="10_shop"]
+[ext_resource type="Texture2D" path="res://ui_v2/star.png" id="11_star"]
+
+[sub_resource type="StyleBoxFlat" id="SideRail"]
+bg_color = Color(0.12, 0.07, 0.18, 1)
+border_width_right = 2
+border_color = Color(0.08, 0.05, 0.12, 1)
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.32, 0.21, 0.11, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="JoinButton"]
+bg_color = Color(0.19, 0.12, 0.58, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StartButton"]
+bg_color = Color(0.99, 0.64, 0.15, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Pill"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.99, 0.64, 0.15, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="RailNormal"]
+
+[sub_resource type="StyleBoxFlat" id="RailHover"]
+bg_color = Color(0.25, 0.16, 0.36, 0.95)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Input"]
+bg_color = Color(0.96, 0.96, 0.96, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.4, 0.4, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[node name="HomeScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_home")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.23, 0.14, 0.35, 1)
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RootColumn" type="Control" parent="SafeMargin"]
+layout_mode = 2
+
+[node name="SideRail" type="Panel" parent="SafeMargin/RootColumn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 136.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SideRail")
+
+[node name="TopBar" type="Control" parent="SafeMargin/RootColumn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ProfileButton" type="Button" parent="SafeMargin/RootColumn/TopBar"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 126.0
+offset_bottom = 110.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("RailNormal")
+theme_override_styles/hover = SubResource("RailHover")
+theme_override_styles/pressed = SubResource("RailHover")
+text = ""
+
+[node name="AccountIcon" type="TextureRect" parent="SafeMargin/RootColumn/TopBar/ProfileButton"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.0
+offset_top = 0.0
+offset_right = 28.0
+offset_bottom = 56.0
+grow_horizontal = 2
+texture = ExtResource("5_account")
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 1
+mouse_filter = 2
+
+[node name="AccountLabel" type="Label" parent="SafeMargin/RootColumn/TopBar/ProfileButton"]
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 60.0
+offset_bottom = 90.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.96, 0.95, 0.91, 1)
+theme_override_font_sizes/font_size = 18
+text = "Account"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="StarsShopButton" type="Button" parent="SafeMargin/RootColumn/TopBar"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 151.0
+offset_top = 14.0
+offset_right = 302.0
+offset_bottom = 62.0
+theme_override_styles/normal = SubResource("Pill")
+theme_override_styles/hover = SubResource("Pill")
+theme_override_styles/pressed = SubResource("Pill")
+theme_override_colors/font_color = Color(0.12, 0.08, 0.05, 1)
+theme_override_font_sizes/font_size = 18
+text = ""
+
+[node name="StarIcon" type="TextureRect" parent="SafeMargin/RootColumn/TopBar/StarsShopButton"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 9.0
+offset_right = 34.0
+offset_bottom = 35.0
+texture = ExtResource("11_star")
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 1
+mouse_filter = 2
+
+[node name="StarsLabel" type="Label" parent="SafeMargin/RootColumn/TopBar/StarsShopButton"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 36.0
+offset_top = 7.0
+offset_right = 112.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(0.12, 0.08, 0.05, 1)
+theme_override_font_sizes/font_size = 18
+text = "0 stars"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="ShopIcon" type="TextureRect" parent="SafeMargin/RootColumn/TopBar/StarsShopButton"]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 8.0
+offset_right = 143.0
+offset_bottom = 36.0
+texture = ExtResource("10_shop")
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 1
+mouse_filter = 2
+
+[node name="SettingsButton" type="Button" parent="SafeMargin/RootColumn/TopBar"]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -104.0
+offset_right = 126.0
+offset_bottom = -8.0
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("RailNormal")
+theme_override_styles/hover = SubResource("RailHover")
+theme_override_styles/pressed = SubResource("RailHover")
+text = ""
+
+[node name="GearIcon" type="TextureRect" parent="SafeMargin/RootColumn/TopBar/SettingsButton"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -30.0
+offset_top = 0.0
+offset_right = 28.0
+offset_bottom = 56.0
+grow_horizontal = 2
+texture = ExtResource("9_gear")
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 1
+mouse_filter = 2
+
+[node name="SettingsLabel" type="Label" parent="SafeMargin/RootColumn/TopBar/SettingsButton"]
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 60.0
+offset_bottom = 90.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.96, 0.95, 0.91, 1)
+theme_override_font_sizes/font_size = 18
+text = "Settings"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="MainContent" type="Control" parent="SafeMargin/RootColumn"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftColumn" type="Control" parent="SafeMargin/RootColumn/MainContent"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 136.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DailyTasksTile" type="Button" parent="SafeMargin/RootColumn/MainContent/LeftColumn"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 112.0
+offset_right = 126.0
+offset_bottom = 210.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("RailNormal")
+theme_override_styles/hover = SubResource("RailHover")
+theme_override_styles/pressed = SubResource("RailHover")
+text = ""
+
+[node name="TaskIcon" type="TextureRect" parent="SafeMargin/RootColumn/MainContent/LeftColumn/DailyTasksTile"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -31.0
+offset_top = 0.0
+offset_right = 31.0
+offset_bottom = 62.0
+grow_horizontal = 2
+texture = ExtResource("6_tasks")
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 1
+mouse_filter = 2
+
+[node name="TaskLabel" type="Label" parent="SafeMargin/RootColumn/MainContent/LeftColumn/DailyTasksTile"]
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 66.0
+offset_bottom = 94.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.96, 0.95, 0.91, 1)
+theme_override_font_sizes/font_size = 16
+text = "Daily tasks"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="UploadReviewerButton" type="Button" parent="SafeMargin/RootColumn/MainContent/LeftColumn"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 218.0
+offset_right = 126.0
+offset_bottom = 320.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("RailNormal")
+theme_override_styles/hover = SubResource("RailHover")
+theme_override_styles/pressed = SubResource("RailHover")
+text = ""
+
+[node name="UploadIcon" type="TextureRect" parent="SafeMargin/RootColumn/MainContent/LeftColumn/UploadReviewerButton"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -34.0
+offset_top = 0.0
+offset_right = 34.0
+offset_bottom = 68.0
+grow_horizontal = 2
+texture = ExtResource("7_upload")
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 1
+mouse_filter = 2
+
+[node name="UploadLabel" type="Label" parent="SafeMargin/RootColumn/MainContent/LeftColumn/UploadReviewerButton"]
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 100.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.96, 0.95, 0.91, 1)
+theme_override_font_sizes/font_size = 16
+text = "Upload reviewer"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="QuizLibraryButton" type="Button" parent="SafeMargin/RootColumn/MainContent/LeftColumn"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 330.0
+offset_right = 126.0
+offset_bottom = 440.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("RailNormal")
+theme_override_styles/hover = SubResource("RailHover")
+theme_override_styles/pressed = SubResource("RailHover")
+text = ""
+
+[node name="LibraryIcon" type="TextureRect" parent="SafeMargin/RootColumn/MainContent/LeftColumn/QuizLibraryButton"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -34.0
+offset_top = 0.0
+offset_right = 34.0
+offset_bottom = 68.0
+grow_horizontal = 2
+texture = ExtResource("8_library")
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 1
+mouse_filter = 2
+
+[node name="LibraryLabel" type="Label" parent="SafeMargin/RootColumn/MainContent/LeftColumn/QuizLibraryButton"]
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 74.0
+offset_bottom = 104.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.96, 0.95, 0.91, 1)
+theme_override_font_sizes/font_size = 16
+text = "Quiz library"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="CenterColumn" type="Control" parent="SafeMargin/RootColumn/MainContent"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_left = 0.16
+anchor_top = 0.13
+anchor_right = 0.63
+anchor_bottom = 0.93
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PortalFrame" type="Control" parent="SafeMargin/RootColumn/MainContent/CenterColumn"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+anchor_bottom = 0.74
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StageBackdrop" type="Panel" parent="SafeMargin/RootColumn/MainContent/CenterColumn/PortalFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Stage" type="VBoxContainer" parent="SafeMargin/RootColumn/MainContent/CenterColumn/PortalFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 2
+
+[node name="PortalLabel" type="Label" parent="SafeMargin/RootColumn/MainContent/CenterColumn/PortalFrame/Stage"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 46)
+theme_override_colors/font_color = Color(0.19, 0.12, 0.58, 1)
+theme_override_font_sizes/font_size = 22
+text = "Ready for your battle?"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+visible = false
+
+[node name="SlimeMotion" type="Control" parent="SafeMargin/RootColumn/MainContent/CenterColumn/PortalFrame/Stage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+visible = false
+
+[node name="AvatarSprite" type="TextureRect" parent="SafeMargin/RootColumn/MainContent/CenterColumn/PortalFrame/Stage/SlimeMotion"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 1
+mouse_filter = 2
+
+[node name="Pedestal" type="TextureRect" parent="SafeMargin/RootColumn/MainContent/CenterColumn/PortalFrame/Stage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 1
+mouse_filter = 2
+visible = false
+
+[node name="AvatarPlaceholder" type="Label" parent="SafeMargin/RootColumn/MainContent/CenterColumn/PortalFrame/Stage"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 150)
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.78, 0.78, 0.78, 1)
+theme_override_font_sizes/font_size = 42
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="StartBattleButton" type="Button" parent="SafeMargin/RootColumn/MainContent/CenterColumn"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 0.78
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.12, 0.08, 0.05, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StartButton")
+theme_override_styles/hover = SubResource("StartButton")
+theme_override_styles/pressed = SubResource("StartButton")
+text = "Start battle"
+
+[node name="BattleHint" type="Label" parent="SafeMargin/RootColumn/MainContent/CenterColumn"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 0.95
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 18
+text = "Play your latest quiz"
+horizontal_alignment = 1
+visible = false
+
+[node name="RightColumn" type="Control" parent="SafeMargin/RootColumn/MainContent"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_left = 0.66
+anchor_top = 0.13
+anchor_right = 0.98
+anchor_bottom = 0.86
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="JoinCard" type="PanelContainer" parent="SafeMargin/RootColumn/MainContent/RightColumn"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Padding" type="MarginContainer" parent="SafeMargin/RootColumn/MainContent/RightColumn/JoinCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="JoinColumn" type="VBoxContainer" parent="SafeMargin/RootColumn/MainContent/RightColumn/JoinCard/Padding"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="EnterCodeLabel" type="Label" parent="SafeMargin/RootColumn/MainContent/RightColumn/JoinCard/Padding/JoinColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19, 0.12, 0.58, 1)
+theme_override_font_sizes/font_size = 22
+text = "Join with code"
+horizontal_alignment = 1
+
+[node name="CodeInput" type="LineEdit" parent="SafeMargin/RootColumn/MainContent/RightColumn/JoinCard/Padding/JoinColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+theme_override_colors/font_color = Color(0.22, 0.22, 0.22, 1)
+theme_override_colors/font_placeholder_color = Color(0.35, 0.35, 0.35, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Input")
+placeholder_text = "Enter code"
+max_length = 8
+alignment = 1
+virtual_keyboard_type = 4
+
+[node name="JoinButton" type="Button" parent="SafeMargin/RootColumn/MainContent/RightColumn/JoinCard/Padding/JoinColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 54)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("JoinButton")
+theme_override_styles/hover = SubResource("JoinButton")
+theme_override_styles/pressed = SubResource("JoinButton")
+text = "Join quiz"
+
+[node name="RecentLabel" type="Label" parent="SafeMargin/RootColumn/MainContent/RightColumn/JoinCard/Padding/JoinColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19, 0.12, 0.58, 1)
+theme_override_font_sizes/font_size = 20
+text = "Recent quizzes"
+visible = false
+
+[node name="RecentScroll" type="ScrollContainer" parent="SafeMargin/RootColumn/MainContent/RightColumn/JoinCard/Padding/JoinColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+visible = false
+
+[node name="RecentList" type="VBoxContainer" parent="SafeMargin/RootColumn/MainContent/RightColumn/JoinCard/Padding/JoinColumn/RecentScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="StatusLabel" type="Label" parent="SafeMargin/RootColumn"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 0.93
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.96, 0.95, 0.91, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BottomNav" type="Control" parent="SafeMargin/RootColumn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DailyTasksButton" type="Button" parent="SafeMargin/RootColumn/BottomNav"]
+layout_mode = 0
+visible = false
+
+[node name="InventoryButton" type="Button" parent="SafeMargin/RootColumn/BottomNav"]
+layout_mode = 0
+visible = false

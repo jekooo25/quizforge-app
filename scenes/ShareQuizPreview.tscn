@@ -1,0 +1,328 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/screens/share_quiz_preview.gd" id="1_share"]
+[ext_resource type="Theme" path="res://assets/themes/quizforge.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/LoginBackground.jpg" id="3_bg"]
+
+[sub_resource type="StyleBoxFlat" id="SharePanel"]
+bg_color = Color(0.969, 0.937, 0.867, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.478, 0.322, 0.188, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 22.0
+content_margin_top = 18.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+shadow_color = Color(0.055, 0.067, 0.09, 0.3)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="CodeBox"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.878, 0.659, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="LinkBox"]
+bg_color = Color(0.988, 0.969, 0.914, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.639, 0.435, 0.259, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="Divider"]
+bg_color = Color(0.639, 0.435, 0.259, 0.5)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[sub_resource type="StyleBoxFlat" id="PublicPanel"]
+bg_color = Color(0.988, 0.969, 0.914, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.639, 0.435, 0.259, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[node name="ShareQuizPreview" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_share")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+texture_filter = 1
+
+[node name="Scrim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.055, 0.067, 0.09, 0.54)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_left = 0.10
+anchor_top = 0.04
+anchor_right = 0.90
+anchor_bottom = 0.96
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("SharePanel")
+
+[node name="Scroll" type="ScrollContainer" parent="Panel"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Content" type="VBoxContainer" parent="Panel/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Panel/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Back" type="Button" parent="Panel/Scroll/Content/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(92, 54)
+layout_mode = 2
+theme_type_variation = &"MyQuizPlayButton"
+theme_override_font_sizes/font_size = 24
+text = "←  Back"
+
+[node name="QuizName" type="Label" parent="Panel/Scroll/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.322, 0.208, 0.114, 1)
+theme_override_font_sizes/font_size = 32
+text = "Share \"Untitled quiz\""
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Intro" type="Label" parent="Panel/Scroll/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.322, 0.208, 0.114, 1)
+theme_override_font_sizes/font_size = 22
+text = "Give people a code or link to play this quiz."
+autowrap_mode = 3
+
+[node name="CodeHeading" type="Label" parent="Panel/Scroll/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.322, 0.208, 0.114, 1)
+theme_override_font_sizes/font_size = 26
+text = "Generate a share code"
+
+[node name="CodeRow" type="HBoxContainer" parent="Panel/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CodeValuePanel" type="PanelContainer" parent="Panel/Scroll/Content/CodeRow"]
+custom_minimum_size = Vector2(220, 58)
+layout_mode = 2
+theme_override_styles/panel = SubResource("CodeBox")
+
+[node name="CodeValue" type="Label" parent="Panel/Scroll/Content/CodeRow/CodeValuePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.176, 0.184, 0.212, 1)
+theme_override_font_sizes/font_size = 30
+text = "QF-7K3M"
+vertical_alignment = 1
+horizontal_alignment = 1
+
+[node name="CopyCode" type="Button" parent="Panel/Scroll/Content/CodeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(118, 58)
+layout_mode = 2
+theme_type_variation = &"MyQuizPlayButton"
+theme_override_font_sizes/font_size = 22
+text = "Copy"
+
+[node name="GenerateCode" type="Button" parent="Panel/Scroll/Content/CodeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 58)
+layout_mode = 2
+theme_type_variation = &"MyQuizzesMainMenuButton"
+theme_override_font_sizes/font_size = 22
+text = "Generate code"
+
+[node name="LinkHeading" type="Label" parent="Panel/Scroll/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.322, 0.208, 0.114, 1)
+theme_override_font_sizes/font_size = 26
+text = "Shareable link"
+
+[node name="LinkRow" type="HBoxContainer" parent="Panel/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LinkValuePanel" type="PanelContainer" parent="Panel/Scroll/Content/LinkRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("LinkBox")
+
+[node name="LinkValue" type="Label" parent="Panel/Scroll/Content/LinkRow/LinkValuePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.322, 0.208, 0.114, 1)
+theme_override_font_sizes/font_size = 22
+text = "quizforge.app/join/QF-7K3M"
+vertical_alignment = 1
+text_overrun_behavior = 3
+clip_text = true
+
+[node name="CopyLink" type="Button" parent="Panel/Scroll/Content/LinkRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(118, 58)
+layout_mode = 2
+theme_type_variation = &"MyQuizPlayButton"
+theme_override_font_sizes/font_size = 22
+text = "Copy"
+
+[node name="Hint" type="Label" parent="Panel/Scroll/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.322, 0.208, 0.114, 1)
+theme_override_font_sizes/font_size = 20
+text = "Anyone with this code or link can play the quiz."
+autowrap_mode = 3
+
+[node name="PublicPanel" type="PanelContainer" parent="Panel/Scroll/Content"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("PublicPanel")
+
+[node name="PublicContent" type="VBoxContainer" parent="Panel/Scroll/Content/PublicPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PublicHeader" type="HBoxContainer" parent="Panel/Scroll/Content/PublicPanel/PublicContent"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PublicHeading" type="Label" parent="Panel/Scroll/Content/PublicPanel/PublicContent/PublicHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.322, 0.208, 0.114, 1)
+theme_override_font_sizes/font_size = 24
+text = "Publish publicly"
+vertical_alignment = 1
+
+[node name="VisibilityChip" type="Label" parent="Panel/Scroll/Content/PublicPanel/PublicContent/PublicHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.541, 0.267, 0.2, 1)
+theme_override_font_sizes/font_size = 20
+text = "Private"
+vertical_alignment = 1
+
+[node name="PublicHint" type="Label" parent="Panel/Scroll/Content/PublicPanel/PublicContent"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.322, 0.208, 0.114, 1)
+theme_override_font_sizes/font_size = 18
+text = "Public quizzes appear in Explore so everyone can find and play them."
+autowrap_mode = 3
+
+[node name="PublicActions" type="HBoxContainer" parent="Panel/Scroll/Content/PublicPanel/PublicContent"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PublishPublicly" type="Button" parent="Panel/Scroll/Content/PublicPanel/PublicContent/PublicActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 22
+text = "Publish publicly"
+
+[node name="LeaderboardToggle" type="CheckButton" parent="Panel/Scroll/Content/PublicPanel/PublicContent/PublicActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 52)
+layout_mode = 2
+theme_type_variation = &"MyQuizzesMainMenuButton"
+theme_override_font_sizes/font_size = 20
+text = "Leaderboard: off"
+
+[node name="CheckLeaderboard" type="Button" parent="Panel/Scroll/Content/PublicPanel/PublicContent/PublicActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 52)
+layout_mode = 2
+theme_type_variation = &"MyQuizPlayButton"
+theme_override_font_sizes/font_size = 20
+text = "Check leaderboard"
+visible = false
+
+[node name="Status" type="Label" parent="Panel/Scroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.541, 0.267, 0.2, 1)
+theme_override_font_sizes/font_size = 18
+text = ""
+autowrap_mode = 3
+
+[node name="Rule" type="Panel" parent="Panel/Scroll/Content"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Divider")
+
+[node name="Close" type="Button" parent="Panel/Scroll/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_type_variation = &"MyQuizzesMainMenuButton"
+theme_override_font_sizes/font_size = 24
+text = "Close"

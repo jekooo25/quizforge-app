@@ -1,0 +1,421 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/screens/my_quizzes_screen.gd" id="1_screen"]
+[ext_resource type="Texture2D" path="res://ui_v2/library/main menu.png" id="2_menu"]
+[ext_resource type="PackedScene" path="res://scenes/SharedQuizJoin.tscn" id="3_join"]
+[ext_resource type="Theme" path="res://assets/themes/quizforge.tres" id="4_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.92156863, 0.92156863, 0.92156863, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.32156864, 0.20784314, 0.11372549, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab_active"]
+bg_color = Color(0.99215686, 0.6392157, 0.14901961, 1)
+border_color = Color(0.99215686, 0.6392157, 0.14901961, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab"]
+bg_color = Color(0.92156863, 0.92156863, 0.92156863, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.99215686, 0.6392157, 0.14901961, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action"]
+bg_color = Color(0.19215687, 0.1764706, 0.5882353, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu"]
+bg_color = Color(0.92156863, 0.92156863, 0.92156863, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.99215686, 0.6392157, 0.14901961, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialog"]
+bg_color = Color(0.95, 0.95, 0.95, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.32156864, 0.20784314, 0.11372549, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="MyQuizzes" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_theme")
+script = ExtResource("1_screen")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.23137255, 0.13725491, 0.34509805, 1)
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -485.0
+offset_top = -260.0
+offset_right = 485.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MainMenuButton" type="Button" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 25.0
+offset_top = 16.0
+offset_right = 237.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0.32, 0.32, 0.32, 1)
+theme_override_colors/font_hover_color = Color(0.32, 0.32, 0.32, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu")
+text = "Main Menu"
+
+[node name="MenuIcon" type="TextureRect" parent="Panel/MainMenuButton"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 9.0
+offset_right = 42.0
+offset_bottom = 39.0
+texture = ExtResource("2_menu")
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 1
+mouse_filter = 2
+
+[node name="MyQuizzesTab" type="Button" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 82.0
+offset_right = 326.0
+offset_bottom = 136.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tab_active")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tab_active")
+text = "My Quizzes"
+
+[node name="BrowseSharedTab" type="Button" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 335.0
+offset_top = 82.0
+offset_right = 633.0
+offset_bottom = 136.0
+theme_override_colors/font_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
+theme_override_colors/font_hover_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tab_active")
+text = "Saved Progress"
+
+[node name="ProgressTab" type="Button" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 640.0
+offset_top = 82.0
+offset_right = 939.0
+offset_bottom = 136.0
+theme_override_colors/font_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
+theme_override_colors/font_hover_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tab_active")
+text = "Explore Quiz"
+
+[node name="EnterCodeButton" type="Button" parent="Panel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 535.0
+offset_top = 324.0
+offset_right = 751.0
+offset_bottom = 381.0
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "Enter a Code"
+
+[node name="MyQuizzesPane" type="VBoxContainer" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 145.0
+offset_right = 939.0
+offset_bottom = 500.0
+theme_override_constants/separation = 10
+
+[node name="FilterRow" type="HBoxContainer" parent="Panel/MyQuizzesPane"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SearchBox" type="LineEdit" parent="Panel/MyQuizzesPane/FilterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MyQuizzesSearch"
+placeholder_text = "Search quizzes"
+
+[node name="SortOption" type="OptionButton" parent="Panel/MyQuizzesPane/FilterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+theme_type_variation = &"MyQuizzesSort"
+
+[node name="EmptyStateBox" type="VBoxContainer" parent="Panel/MyQuizzesPane"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="EmptyState" type="Label" parent="Panel/MyQuizzesPane/EmptyStateBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.35, 0.35, 1)
+theme_override_font_sizes/font_size = 24
+text = "No quizzes yet. Create one or enter a share code to get started."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="EmptySpacer" type="Control" parent="Panel/MyQuizzesPane/EmptyStateBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EmptyActions" type="HBoxContainer" parent="Panel/MyQuizzesPane/EmptyStateBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="UploadReviewerButton" type="Button" parent="Panel/MyQuizzesPane/EmptyStateBox/EmptyActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(216, 57)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "Upload reviewer"
+
+[node name="OrLabel" type="Label" parent="Panel/MyQuizzesPane/EmptyStateBox/EmptyActions"]
+custom_minimum_size = Vector2(40, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.18, 0.18, 1)
+theme_override_font_sizes/font_size = 23
+text = "OR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EmptyEnterCodeButton" type="Button" parent="Panel/MyQuizzesPane/EmptyStateBox/EmptyActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(216, 57)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "Enter a Code"
+
+[node name="EmptyExploreButton" type="Button" parent="Panel/MyQuizzesPane/EmptyStateBox/EmptyActions"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(250, 54)
+layout_mode = 2
+text = "Explore public quizzes"
+
+[node name="QuizScroll" type="ScrollContainer" parent="Panel/MyQuizzesPane"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+scroll_deadzone = 12
+
+[node name="QuizList" type="VBoxContainer" parent="Panel/MyQuizzesPane/QuizScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="BrowseSharedPane" type="VBoxContainer" parent="Panel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 28.0
+offset_top = 145.0
+offset_right = 939.0
+offset_bottom = 500.0
+size_flags_vertical = 3
+alignment = 1
+
+[node name="BrowseSharedState" type="Label" parent="Panel/BrowseSharedPane"]
+layout_mode = 2
+theme_type_variation = &"MyQuizzesEmpty"
+text = "No saved quizzes yet. Enter a code or explore public quizzes."
+horizontal_alignment = 1
+
+[node name="ProgressPane" type="VBoxContainer" parent="Panel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 28.0
+offset_top = 145.0
+offset_right = 939.0
+offset_bottom = 500.0
+size_flags_vertical = 3
+alignment = 1
+
+[node name="ProgressState" type="Label" parent="Panel/ProgressPane"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MyQuizzesEmpty"
+text = "Play a quiz to start tracking your progress."
+horizontal_alignment = 1
+
+[node name="OfflineNotice" type="Label" parent="Panel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 28.0
+offset_top = 465.0
+offset_right = 939.0
+offset_bottom = 497.0
+theme_type_variation = &"MyQuizzesEmpty"
+text = "Can't reach the sharing service. Saved quizzes still work offline."
+autowrap_mode = 2
+
+[node name="SharedJoin" parent="Panel" instance=ExtResource("3_join")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+
+[node name="CodeDialog" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -126.0
+offset_right = 250.0
+offset_bottom = 126.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialog")
+
+[node name="CodeColumn" type="VBoxContainer" parent="CodeDialog"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DialogTitle" type="Label" parent="CodeDialog/CodeColumn"]
+layout_mode = 2
+theme_type_variation = &"MyQuizzesTitle"
+text = "Enter a share code"
+horizontal_alignment = 1
+
+[node name="DialogHint" type="Label" parent="CodeDialog/CodeColumn"]
+layout_mode = 2
+theme_type_variation = &"MyQuizzesEmpty"
+text = "Anyone with the code can play."
+horizontal_alignment = 1
+
+[node name="CodeField" type="LineEdit" parent="CodeDialog/CodeColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_type_variation = &"MyQuizzesSearch"
+placeholder_text = "Enter code"
+max_length = 12
+
+[node name="CodeStatus" type="Label" parent="CodeDialog/CodeColumn"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"MyQuizzesEmpty"
+autowrap_mode = 3
+
+[node name="DialogActions" type="HBoxContainer" parent="CodeDialog/CodeColumn"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CodeCancelButton" type="Button" parent="CodeDialog/CodeColumn/DialogActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MyQuizzesMainMenuButton"
+text = "Cancel"
+
+[node name="CodeJoinButton" type="Button" parent="CodeDialog/CodeColumn/DialogActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MyQuizPlayButton"
+text = "Join"
+
+[node name="RenameDialog" type="AcceptDialog" parent="."]
+unique_name_in_owner = true
+title = "Rename quiz"
+
+[node name="RenameTitle" type="LineEdit" parent="RenameDialog"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 48)
+size_flags_horizontal = 3
+theme_type_variation = &"MyQuizzesSearch"
+
+[node name="DeleteDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+dialog_text = "Delete this quiz?"
